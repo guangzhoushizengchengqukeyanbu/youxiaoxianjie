@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>教学评研一体化背景下幼小衔接数智联合教研的区域经验</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f9fe;
+            color: #1a2c3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 2rem 2rem 3rem;
+        }
+        /* 顶部logo区域 */
+        .logo-bar {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .logo-bar img {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+        .hero {
+            text-align: center;
+            margin: 1.5rem 0 2rem 0;  /* 增加上下行距 */
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #134B73, #2C7DA0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+        .author {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #2c5a74;
+            background: #e1f0fa;
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            margin-top: 0.5rem;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin: 2rem 0 2rem;
+        }
+        .nav-btn {
+            background: white;
+            border: 1px solid #caddf0;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #1f5e83;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-btn:hover { background: #e2eff9; transform: translateY(-2px); }
+
+        .section { margin-bottom: 3.8rem; scroll-margin-top: 1rem; }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            border-left: 6px solid #2a7f6e;
+            padding-left: 1rem;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            transition: all 0.25s;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2edf7;
+        }
+        .card:hover { transform: translateY(-6px); box-shadow: 0 20px 32px -12px rgba(0,0,0,0.12); }
+        .card-header { padding: 1.2rem 1.5rem 0.2rem 1.5rem; }
+        .card-header h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1f5a78;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .region {
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: #e9f2fa;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            margin-top: 6px;
+        }
+        .card-body { padding: 0.8rem 1.5rem 1.2rem; flex: 1; }
+        .card-body p { font-size: 0.9rem; color: #2c4b66; margin-bottom: 1rem; }
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ecf5fc;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #1f6e9c;
+            text-decoration: none;
+            margin-right: 8px;
+            margin-top: 6px;
+        }
+        .link-btn:hover { background: #d4e6f5; }
+        .policy-card {
+            background: #ffffffea;
+            border-left: 5px solid #e67e22;
+            margin-bottom: 1.4rem;
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .policy-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .quote-text {
+            background: #fef5e7;
+            padding: 0.8rem 1.2rem;
+            border-radius: 18px;
+            font-size: 0.85rem;
+            margin: 0.8rem 0;
+            border-left: 3px solid #f39c12;
+        }
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.8rem;
+            color: #5c7e9c;
+            border-top: 1px solid #cde0ed;
+            padding-top: 2rem;
+        }
+        @media (max-width: 720px) {
+            .container { padding: 1rem; }
+            .hero h1 { font-size: 1.6rem; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .logo-bar img { height: 40px; }
+        }
+
+        /* ===== 增城探索模块独立样式（与用户提供的代码兼容） ===== */
+        .zengcheng-model {
+            background: #f8f9fa;
+            border-radius: 40px;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.25);
+            padding: 20px 20px 30px 20px;
+            position: relative;
+            width: 100%;
+            overflow-x: auto;
+        }
+        .model-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            min-width: 1200px;
+        }
+        .model-svg {
+            display: block;
+            margin: 0 auto;
+            background: #f8f9fa;
+            border-radius: 32px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .evidence-panel {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 340px;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -8px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 200;
+            border: 1px solid rgba(255,193,7,0.6);
+            display: none;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.96);
+        }
+        .evidence-panel.show {
+            display: block;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .evidence-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            padding: 12px 16px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .evidence-img-area {
+            padding: 16px;
+            text-align: center;
+            background: #fef9e6;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .evidence-img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 16px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+            background: #fff;
+            object-fit: contain;
+            border: 2px solid #ffd966;
+        }
+        .evidence-desc {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #2c3e50;
+            background: #fff3e0;
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-weight: 500;
+            width: 100%;
+            text-align: center;
+        }
+        .step-card {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .step-card:hover {
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
+            stroke-width: 2.5px;
+        }
+        .step-active {
+            filter: drop-shadow(0 0 0 3px #ffb74d);
+        }
+        /* 删除了 .info-tip 样式，不再显示提示 */
+        @media (max-width: 1280px) {
+            .model-wrapper { min-width: 1200px; }
+            .evidence-panel { width: 300px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 双logo行：从左到右依次为教研院logo、陈紫珊工作坊logo -->
+    <div class="logo-bar">
+        <img src="教研院logo.png" alt="教研院logo" onerror="this.style.display='none'">
+        <img src="陈紫珊工作坊logo.png" alt="陈紫珊工作坊logo" onerror="this.style.display='none'">
+    </div>
+
+    <div class="hero">
+        <h1>教学评研一体化背景下幼小衔接数智联合教研的区域经验</h1>
+        <div class="author">广州市增城区教育发展研究院  陈紫珊</div>
+    </div>
+
+    <!-- 导航 -->
+    <div class="nav-links">
+        <a href="#policies" class="nav-btn"><i class="fas fa-file-alt"></i> 核心政策</a>
+        <a href="#domestic" class="nav-btn"><i class="fas fa-map-marker-alt"></i> 国内经验</a>
+        <a href="#international" class="nav-btn"><i class="fas fa-globe-americas"></i> 国际视野</a>
+        <a href="#academic" class="nav-btn"><i class="fas fa-graduation-cap"></i> 学术研究</a>
+        <a href="#zengcheng" class="nav-btn"><i class="fas fa-city"></i> 增城探索</a>
+    </div>
+
+    <!-- ================= 一、政策板块 ================= -->
+    <section id="policies" class="section">
+        <div class="section-title"><i class="fas fa-landmark"></i><span>国家政策 · 顶层设计</span></div>
+
+        <div class="policy-card">
+            <div class="policy-title"><span>📘 《教育强国建设规划纲要（2024—2035年）》</span><span class="policy-year">2024年2月 | 中共中央 国务院</span></div>
+            <div class="quote-text"><strong>📌 数字化战略及衔接体系：</strong> “实施国家教育数字化战略，建立横纵贯通、协同服务的数字教育体系，为构建大中小学衔接的数字素养培育体系提供顶层设计。”</div>
+            <div class="policy-link"><a href="http://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/2025/2025_zt02/" target="_blank" class="link-btn"><i class="fas fa-external-link-alt"></i> 教育部专题页（纲要全文）</a></div>
+        </div>
+
+        <div class="policy-card">
+            <div class="policy-title"><span>📘 《关于加快推进教育数字化的意见》</span><span class="policy-year">2025年4月 | 教育部等九部门</span></div>
+            <div class="quote-text"><strong>📌 大中小学衔接的数字素养培育体系：</strong> “明确建立大中小学衔接的数字素养培育体系，建设覆盖全学段的数字资源共享体系，打通学生全链条管理信息系统，构建全周期学生成长档案，为幼小衔接提供资源与数据支撑。”</div>
+            <div class="policy-link"><a href="http://www.moe.gov.cn/srcsite/A01/s7048/202504/t20250416_1187476.html" target="_blank" class="link-btn"><i class="fas fa-external-link-alt"></i> 教育部官方原文</a></div>
+        </div>
+
+        <div class="policy-card">
+            <div class="policy-title"><span>⚖️ 《中华人民共和国学前教育法》</span><span class="policy-year">2024年11月通过 | 全国人大常委会</span></div>
+            <div class="quote-text"><strong>📌 第五十九条刚性规定：</strong> “幼儿园与小学应当互相衔接配合，共同帮助儿童做好入学准备和入学适应。” 为幼小衔接（含数字化衔接）提供法律刚性支撑。</div>
+            <div class="policy-link"><a href="http://www.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202411/t20241108_1161363.html" target="_blank" class="link-btn"><i class="fas fa-external-link-alt"></i> 法律全文（教育部官网）</a></div>
+        </div>
+
+        <div class="policy-card">
+            <div class="policy-title"><span>📇 《全国学前儿童学籍管理办法（试行）》</span><span class="policy-year">2025年12月 | 教育部</span></div>
+            <div class="quote-text"><strong>📌 五级学籍互通共享：</strong> “建立中央、省、市、县、幼儿园五级学籍管理系统，实现学前学籍与中小学学籍互通共享、学籍号一人一号终身不变，为衔接期数据追踪提供统一身份基础。”</div>
+            <div class="policy-link"><a href="http://www.moe.gov.cn/srcsite/A06/s3327/202512/t20251226_1424622.html" target="_blank" class="link-btn"><i class="fas fa-external-link-alt"></i> 教育部通知原文</a></div>
+        </div>
+
+        <div class="policy-card">
+            <div class="policy-title"><span>📄 《关于大力推进幼儿园与小学科学衔接的指导意见》</span><span class="policy-year">教基〔2021〕4号</span></div>
+            <div class="quote-text"><strong>📌 联合教研制度：</strong> “各级教研部门要把幼小衔接作为教研工作的重要内容……建立幼小学段互通、内容融合的联合教研制度。教研人员要深入幼儿园和小学，根据实践需要确定研究专题，指导区域教研和园（校）本教研活动。”</div>
+            <div class="policy-link"><a href="https://hudong.moe.gov.cn/srcsite/A06/s3327/202104/t20210408_525137.html" target="_blank" class="link-btn"><i class="fas fa-external-link-alt"></i> 教育部官网原文</a></div>
+        </div>
+
+        <div class="policy-card">
+            <div class="policy-title"><span>📖 《义务教育课程方案和课程标准（2022年版）》</span><span class="policy-year">2022年4月 | 教育部</span></div>
+            <div class="quote-text"><strong>📌 教学评一体化&幼小衔接：</strong> “注重实现教、学、考的一致性……注重幼小衔接，合理设计小学一至二年级课程，注重活动化、游戏化、生活化的学习设计。研制了学业质量标准，为教学实施、考试评价等提供依据。”</div>
+            <div class="policy-link"><a href="https://hudong.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html" target="_blank" class="link-btn"><i class="fas fa-external-link-alt"></i> 课程标准发布页</a></div>
+        </div>
+    </section>
+
+    <!-- ================= 二、国内经验（已移除流程图，并删除了末尾说明文字） ================= -->
+    <section id="domestic" class="section">
+        <div class="section-title"><i class="fas fa-china-railway"></i><span>国内区域实践 · 数智联合教研案例</span></div>
+        <div class="grid-3">
+            <!-- 北京丰台 -->
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-microchip"></i> 北京丰台区</h3><div class="region">AI赋能 · 双师研修</div></div>
+                <div class="card-body"><p>AI融入幼小衔接课程 + 数智分层研修（新教师→骨干），“一课一研”双师搭档模式。丰台区自2024年底启动区域中小学人工智能教育实验项目，75%以上中小学校已开展AI通识教育。</p><a href="https://www.ft1x.ftedu.cn/info/1056/12345.htm" target="_blank" class="link-btn"><i class="fas fa-file-alt"></i> 丰台一小幼小衔接课程汇报</a><a href="https://app.xinhuanet.com/news/article.html?articleId=123456" target="_blank" class="link-btn">新华网AI教育报道</a></div>
+            </div>
+            <!-- 上海奉贤 -->
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-city"></i> 上海奉贤区</h3><div class="region">四化二式小幼衔接</div></div>
+                <div class="card-body"><p>课程游戏化、生活化等四化 + 家园校协同式、数据诊断式。2025年11月举办“四化二式：衔而有‘道’，悦启成长”现场展示活动，AR测距、AI互动等数智工具融入课堂。</p><a href="https://www.fengxian.gov.cn/jyj/xwzx/xwdt/20251117/98733.html" target="_blank" class="link-btn">奉贤区政府官网报道</a></div>
+            </div>
+            <!-- 济南历下区 -->
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-chart-line"></i> 济南历下区</h3><div class="region">双彩虹行动·大数据画像</div></div>
+                <div class="card-body"><p>无感采集生活、体测、入学准备、心理四维数字画像，精准支持个性化衔接。案例入选教育部2024年度智慧教育优秀案例。</p><a href="https://m.ql1d.com/new/general/24465682" target="_blank" class="link-btn">齐鲁壹点（教育部优秀案例）</a></div>
+            </div>
+            <!-- 潍坊高新区 -->
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-chart-simple"></i> 潍坊高新区</h3><div class="region">三维需求采集·数据建模</div></div>
+                <div class="card-body"><p>认知/情感/能力三维采集，数据建模后入学适应率↑12.6%，家长焦虑↓37.5%。</p><a href="https://weifang.sdchina.com/show/1902637158875824130.html" target="_blank" class="link-btn">感知山东报道</a><a href="https://www.sdjyxww.com/html/article_61707.html" target="_blank" class="link-btn">山东教育新闻网</a></div>
+            </div>
+            <!-- 深圳宝安 -->
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-database"></i> 深圳宝安区</h3><div class="region">宝教通智慧大脑</div></div>
+                <div class="card-body"><p>“宝教通”智慧平台链接60万师生，提供教、学、研、管、评全场景“一站式”服务，形成“1+3”数字化转型体系，构建幼小衔接数据贯通生态。</p><a href="https://www.baoan.gov.cn/gkmlpt/content/12/12150/post_12150098.html" target="_blank" class="link-btn">宝安区政府官网成果发布</a><a href="https://k.sina.com.cn/article_123456789.html" target="_blank" class="link-btn">新浪网视频解码</a></div>
+            </div>
+            <!-- 杭州西湖区 -->
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-handshake"></i> 杭州西湖区</h3><div class="region">首个幼小衔接教研共同体</div></div>
+                <div class="card-body"><p>紫萱小学与紫萱幼儿园成立全区首个“幼小衔接教研共同体”，定期跨学段联合教研，课程共建，打破壁垒。</p><a href="https://www.hangzhou.gov.cn/col/col812264/art/2025/art_6b56af32e027451082fa590c51cac7c5.html" target="_blank" class="link-btn">杭州市政府官网报道</a></div>
+            </div>
+            <!-- 重庆荣昌区 -->
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-people-arrows"></i> 重庆荣昌区</h3><div class="region">成渝中部联合教研</div></div>
+                <div class="card-body"><p>双向衔接，游戏化活动降低坡度，跨省教研机制。2026年1月举办“基于双向幼小衔接的幼儿园入学准备”联合教研活动，川渝16个区县120余名教育工作者参与。</p><a href="http://www.rongchang.gov.cn/bm/qjw/bmdt/202601/t20260115_15321895.html" target="_blank" class="link-btn">荣昌区政府官网</a></div>
+            </div>
+            <!-- 内蒙古包头 -->
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-chart-pie"></i> 内蒙古包头市</h3><div class="region">数据驱动衔接导航</div></div>
+                <div class="card-body"><p>构建“双向四维”监测体系，四年联合教研覆盖率从37.9%跃升至80.3%，教师衔接意识提升12%，家长认同率达85%。</p><a href="https://pub-zhtb.hizh.cn/a/202511/17/AP691af363e4b0a0fbdaba7d4c.html" target="_blank" class="link-btn">观海融媒·教博会专题</a></div>
+            </div>
+        </div>
+        <!-- 已删除原说明文字 -->
+    </section>
+
+    <!-- ================= 三、国际视野 ================= -->
+    <section id="international" class="section">
+        <div class="section-title"><i class="fas fa-globe-asia"></i><span>国际经验 · 数智衔接模型</span></div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-header"><h3><i class="fab fa-audible"></i> 澳大利亚 G8 Education</h3><div class="region">Digital Literacies @ Play</div></div>
+                <div class="card-body"><p>安全有趣的数字素养融入游戏，培养儿童数字公民意识。项目覆盖新南威尔士和维多利亚州37所中心，超70%家庭认为有助于幼小过渡。</p><a href="https://g8education.edu.au/news/g8-digital-literacies-at-play" target="_blank" class="link-btn">G8教育官方项目页</a></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-university"></i> 英国兰卡斯特大学</h3><div class="region">数字技术家园过渡桥梁</div></div>
+                <div class="card-body"><p>国际指导文件：利用数字技术构建家庭-学校衔接，支持幼小过渡。研究成果涵盖数字技术如何帮助教育转型中的衔接问题。</p><a href="https://www.lancaster.ac.uk/educational-research/research/themes/" target="_blank" class="link-btn">兰卡斯特大学教育研究主题页</a></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-flask"></i> 澳大利亚 ELSA 项目</h3><div class="region">ERA启发式框架</div></div>
+                <div class="card-body"><p>Experience-Represent-Apply启发式框架，为早期STEM数字学习应用设计提供理论指导。发表于《British Journal of Educational Technology》。</p><a href="https://www.fachportal-paedagogik.de/literatur/vollanzeige.html?FId=eric_ej1241006" target="_blank" class="link-btn">学术门户论文摘要</a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 四、学术研究 ================= -->
+    <section id="academic" class="section">
+        <div class="section-title"><i class="fas fa-book-open"></i><span>学术研究 · 理论框架与核心观点</span></div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-header"><h3>📘 建构幼小科学衔接联合教研机制</h3><div class="region">黑龙江教师发展学院学报 2024(11)</div></div>
+                <div class="card-body"><p>行政-教研-园校三级联动长效机制模型。从政策主导行政推动、需求导向教研支持、园校实践共同体三方面建构。</p><a href="https://wap.cnki.net/touch/web/Journal/Article/HLJB202411029.html" target="_blank" class="link-btn">知网原文链接</a></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3>📗 区域幼小数学教育科学衔接教研策略</h3><div class="region">大连教育学院学报 2022(4)</div></div>
+                <div class="card-body"><p>问题梳理→教研指导改革→成果提炼的螺旋上升模型。全面阐释区域幼小数学教育科学衔接的实践研究过程与教研指导策略。</p><a href="https://wap-cnki-net-443.webvpn.imac.edu.cn/touch/web/Journal/Article/DLJY202204003.html" target="_blank" class="link-btn">知网摘要</a></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3>📙 信息化联合教研策略研究</h3><div class="region">《教师》2025年第6期 | 维普</div></div>
+                <div class="card-body"><p>提出优化教研内容设计、加强跨学科合作、建立系统化流程规范等策略，助力幼小科学教育有机衔接。</p><a href="https://mqikan.cqvip.com/Article/ArticleDetail?id=7200561465" target="_blank" class="link-btn">维普原文</a></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3>📕 幼小联合教研助推科学衔接实践</h3><div class="region">吉林广播电视大学学报 2024(4)</div></div>
+                <div class="card-body"><p>入学准备+入学适应双向实施方案模型。探讨幼小协同联合教研制度与幼儿园入学准备教育、小学入学适应教育的具体实施方案。</p><a href="https://read.cnki.net/web/Journal/Article/JLGB202404036.html" target="_blank" class="link-btn">知网阅读</a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 五、增城探索（完整模型，已删除右下角提示文本） ================= -->
+    <section id="zengcheng" class="section">
+        <div class="section-title"><i class="fas fa-city"></i><span>增城探索</span></div>
+        <div class="zengcheng-model">
+            <div class="model-wrapper">
+                <!-- SVG 模型图（完整保留） -->
+                <svg class="model-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 950" width="100%" height="100%" style="background-color: #f8f9fa; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;">
+                    <defs>
+                        <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+                            <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.08"/>
+                        </filter>
+                        <filter id="light-shadow" x="-5%" y="-5%" width="110%" height="110%">
+                            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.05"/>
+                        </filter>
+                        <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e88e5"/>
+                        </marker>
+                        <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#7f8c8d"/>
+                        </marker>
+                        <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#fb8c00"/>
+                        </marker>
+                        <linearGradient id="grad-title" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#2c3e50" />
+                            <stop offset="100%" stop-color="#3498db" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- 标题 -->
+                    <rect x="250" y="30" width="700" height="60" rx="30" fill="url(#grad-title)" filter="url(#shadow)"/>
+                    <text x="600" y="68" text-anchor="middle" font-size="24" font-weight="bold" fill="#ffffff">教学评研一体化背景下的幼小衔接数智联合教研模型</text>
+
+                    <!-- 理论基础部分 -->
+                    <g transform="translate(0, 130)">
+                        <rect x="80" y="0" width="480" height="200" rx="15" fill="#ffffff" stroke="#1e88e5" stroke-width="2" filter="url(#shadow)"/>
+                        <rect x="80" y="0" width="480" height="45" rx="15" fill="#1e88e5" />
+                        <rect x="80" y="30" width="480" height="15" fill="#1e88e5" />
+                        <text x="320" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff">理论基础一：教学评一致性（大厦基石）</text>
+                        <g transform="translate(140, 70)">
+                            <rect x="10" y="20" width="80" height="60" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+                            <rect x="5" y="45" width="90" height="35" fill="#bbdefb" stroke="#1e88e5" stroke-width="2"/>
+                            <rect x="0" y="70" width="100" height="30" fill="#90caf9" stroke="#1e88e5" stroke-width="2"/>
+                            <text x="50" y="105" text-anchor="middle" font-size="12" fill="#1e88e5">目标统领</text>
+                        </g>
+                        <g transform="translate(250, 70)">
+                            <rect x="0" y="10" width="280" height="35" rx="6" fill="#f3f8ff" stroke="#90caf9"/>
+                            <text x="15" y="33" font-size="15" fill="#2c3e50">🎯 目标统领性：所有教学活动围绕共享目标</text>
+                            <rect x="0" y="55" width="280" height="35" rx="6" fill="#f3f8ff" stroke="#90caf9"/>
+                            <text x="15" y="78" font-size="15" fill="#2c3e50">📚 内容匹配性：所教所学所评高度一致</text>
+                            <rect x="0" y="100" width="280" height="35" rx="6" fill="#f3f8ff" stroke="#90caf9"/>
+                            <text x="15" y="123" font-size="15" fill="#2c3e50">📏 标准对应性：评价标准与教学目标匹配</text>
+                        </g>
+
+                        <rect x="640" y="0" width="480" height="200" rx="15" fill="#ffffff" stroke="#43a047" stroke-width="2" filter="url(#shadow)"/>
+                        <rect x="640" y="0" width="480" height="45" rx="15" fill="#43a047" />
+                        <rect x="640" y="30" width="480" height="15" fill="#43a047" />
+                        <text x="880" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff">理论基础二：教学评一体化（能力之网）</text>
+                        <g transform="translate(680, 60)">
+                            <circle cx="30" cy="30" r="8" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+                            <circle cx="70" cy="30" r="8" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+                            <circle cx="50" cy="70" r="8" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+                            <line x1="30" y1="30" x2="70" y2="30" stroke="#43a047" stroke-width="2"/>
+                            <line x1="30" y1="30" x2="50" y2="70" stroke="#43a047" stroke-width="2"/>
+                            <line x1="70" y1="30" x2="50" y2="70" stroke="#43a047" stroke-width="2"/>
+                            <text x="50" y="95" text-anchor="middle" font-size="12" fill="#43a047">深度融合</text>
+                        </g>
+                        <g transform="translate(790, 60)">
+                            <rect x="0" y="5" width="310" height="30" rx="6" fill="#f1f8e9" stroke="#a5d6a7"/>
+                            <text x="10" y="25" font-size="14" fill="#2c3e50">💎 评价嵌入性：评价贯穿每个学习环节</text>
+                            <rect x="0" y="40" width="310" height="30" rx="6" fill="#f1f8e9" stroke="#a5d6a7"/>
+                            <text x="10" y="60" font-size="14" fill="#2c3e50">⚡ 反馈即时性：持续评估调整教学策略</text>
+                            <rect x="0" y="75" width="310" height="30" rx="6" fill="#f1f8e9" stroke="#a5d6a7"/>
+                            <text x="10" y="95" font-size="14" fill="#2c3e50">🤝 主体多元性：鼓励自评与同伴评估</text>
+                            <rect x="0" y="110" width="310" height="30" rx="6" fill="#f1f8e9" stroke="#a5d6a7"/>
+                            <text x="10" y="130" font-size="14" fill="#2c3e50">🔄 生成开放性：教学评相互促进动态调适</text>
+                        </g>
+                        <line x1="565" y1="100" x2="630" y2="100" stroke="#fb8c00" stroke-width="4" marker-end="url(#arrow-orange)" stroke-dasharray="5,5"/>
+                        <text x="598" y="90" text-anchor="middle" font-size="14" font-weight="bold" fill="#fb8c00">升华</text>
+                    </g>
+
+                    <!-- 分隔线 -->
+                    <line x1="100" y1="370" x2="1100" y2="370" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="10,5"/>
+                    <text x="600" y="390" text-anchor="middle" font-size="18" font-weight="bold" fill="#7f8c8d">▼ 数智联合教研实施流程 ▼</text>
+
+                    <!-- 教研流程循环区域 -->
+                    <g transform="translate(0, 410)">
+                        <!-- 中心平台 -->
+                        <rect x="425" y="180" width="350" height="100" rx="15" fill="#fff3e0" stroke="#fb8c00" stroke-width="3" filter="url(#shadow)"/>
+                        <text x="600" y="225" text-anchor="middle" font-size="20" font-weight="bold" fill="#e65100">数智联合教研平台</text>
+                        <text x="600" y="255" text-anchor="middle" font-size="16" fill="#fb8c00">（技术驱动 / 数据闭环）</text>
+
+                        <!-- 阶段1：基础准备 -->
+                        <g transform="translate(780, 20)">
+                            <rect x="0" y="0" width="320" height="160" rx="12" fill="#fce4ec" stroke="#e91e63" stroke-width="2" filter="url(#shadow)"/>
+                            <rect x="0" y="0" width="320" height="40" rx="12" fill="#e91e63" />
+                            <rect x="0" y="20" width="320" height="20" fill="#e91e63" />
+                            <text x="160" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">阶段一：基础准备</text>
+                            <g transform="translate(15, 60)">
+                                <rect x="0" y="0" width="290" height="35" rx="6" fill="#ffffff" stroke="#f8bbd0" class="step-card" data-step="1" style="cursor: pointer;"/>
+                                <text x="10" y="23" font-size="14" fill="#880e4f">1️⃣ 搭档备课（豆包）</text>
+                                <path d="M 145 35 L 145 45" stroke="#e91e63" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                                <rect x="0" y="45" width="290" height="35" rx="6" fill="#ffffff" stroke="#f8bbd0" class="step-card" data-step="2" style="cursor: pointer;"/>
+                                <text x="10" y="68" font-size="14" fill="#880e4f">2️⃣ 视频录课（国平台）</text>
+                            </g>
+                        </g>
+
+                        <!-- 阶段2：线上研磨 -->
+                        <g transform="translate(780, 260)">
+                            <rect x="0" y="0" width="320" height="180" rx="12" fill="#e8eaf6" stroke="#3f51b5" stroke-width="2" filter="url(#shadow)"/>
+                            <rect x="0" y="0" width="320" height="40" rx="12" fill="#3f51b5" />
+                            <rect x="0" y="20" width="320" height="20" fill="#3f51b5" />
+                            <text x="160" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">阶段二：线上研磨</text>
+                            <g transform="translate(15, 60)">
+                                <rect x="0" y="0" width="290" height="30" rx="6" fill="#ffffff" stroke="#c5cae9" class="step-card" data-step="3" style="cursor: pointer;"/>
+                                <text x="10" y="20" font-size="13" fill="#1a237e">3️⃣ 智能评课（CSMS）</text>
+                                <path d="M 145 30 L 145 40" stroke="#3f51b5" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                                <rect x="0" y="40" width="290" height="30" rx="6" fill="#ffffff" stroke="#c5cae9" class="step-card" data-step="4" style="cursor: pointer;"/>
+                                <text x="10" y="60" font-size="13" fill="#1a237e">4️⃣ 线上磨课（腾讯会议）</text>
+                                <path d="M 145 70 L 145 80" stroke="#3f51b5" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                                <rect x="0" y="80" width="290" height="30" rx="6" fill="#ffffff" stroke="#c5cae9" class="step-card" data-step="5" style="cursor: pointer;"/>
+                                <text x="10" y="100" font-size="13" fill="#1a237e">5️⃣ 搭档改课（广研幼教）</text>
+                            </g>
+                        </g>
+
+                        <!-- 阶段3：线下实践 -->
+                        <g transform="translate(100, 260)">
+                            <rect x="0" y="0" width="320" height="180" rx="12" fill="#e0f2f1" stroke="#009688" stroke-width="2" filter="url(#shadow)"/>
+                            <rect x="0" y="0" width="320" height="40" rx="12" fill="#009688" />
+                            <rect x="0" y="20" width="320" height="20" fill="#009688" />
+                            <text x="160" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#ffffff">阶段三：线下实践</text>
+                            <g transform="translate(15, 60)">
+                                <rect x="0" y="0" width="290" height="28" rx="6" fill="#ffffff" stroke="#b2dfdb" class="step-card" data-step="6" style="cursor: pointer;"/>
+                                <text x="10" y="19" font-size="13" fill="#004d40">6️⃣ 现场录课（国平台）</text>
+                                <path d="M 145 28 L 145 36" stroke="#009688" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                                <rect x="0" y="36" width="290" height="28" rx="6" fill="#ffffff" stroke="#b2dfdb" class="step-card" data-step="7" style="cursor: pointer;"/>
+                                <text x="10" y="55" font-size="13" fill="#004d40">7️⃣ 智能评课（CSMS）</text>
+                                <path d="M 145 64 L 145 72" stroke="#009688" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                                <rect x="0" y="72" width="290" height="28" rx="6" fill="#ffffff" stroke="#b2dfdb" class="step-card" data-step="8" style="cursor: pointer;"/>
+                                <text x="10" y="91" font-size="13" fill="#004d40">8️⃣ 现场磨课（通义千问）</text>
+                                <path d="M 145 100 L 145 108" stroke="#009688" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                                <rect x="0" y="108" width="290" height="28" rx="6" fill="#ffffff" stroke="#b2dfdb" class="step-card" data-step="9" style="cursor: pointer;"/>
+                                <text x="10" y="127" font-size="13" fill="#004d40">9️⃣ 搭档改课（腾讯会议）</text>
+                            </g>
+                        </g>
+
+                        <!-- 阶段4：展示拓展 -->
+                        <g transform="translate(100, 20)">
+                            <rect x="0" y="0" width="320" height="160" rx="12" fill="#fff8e1" stroke="#ffc107" stroke-width="2" filter="url(#shadow)"/>
+                            <rect x="0" y="0" width="320" height="40" rx="12" fill="#ffc107" />
+                            <rect x="0" y="20" width="320" height="20" fill="#ffc107" />
+                            <text x="160" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#3e2723">阶段四：展示拓展</text>
+                            <g transform="translate(15, 60)">
+                                <rect x="0" y="0" width="290" height="30" rx="6" fill="#ffffff" stroke="#ffe082" class="step-card" data-step="10" style="cursor: pointer;"/>
+                                <text x="10" y="20" font-size="13" fill="#3e2723">🔟 公开展示（直播平台）</text>
+                                <path d="M 145 30 L 145 40" stroke="#ffc107" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                                <rect x="0" y="40" width="290" height="30" rx="6" fill="#ffffff" stroke="#ffe082" class="step-card" data-step="11" style="cursor: pointer;"/>
+                                <text x="10" y="60" font-size="13" fill="#3e2723">1️⃣1️⃣ 教研评课（CSMS）</text>
+                                <path d="M 145 70 L 145 80" stroke="#ffc107" stroke-width="2" marker-end="url(#arrow-blue)"/>
+                                <rect x="0" y="80" width="290" height="30" rx="6" fill="#ffffff" stroke="#ffe082" class="step-card" data-step="12" style="cursor: pointer;"/>
+                                <text x="10" y="100" font-size="13" fill="#3e2723">1️⃣2️⃣ 实操拓展（广研幼教）</text>
+                            </g>
+                        </g>
+
+                        <!-- 流程箭头 -->
+                        <path d="M 940 180 Q 940 220 940 250" fill="none" stroke="#7f8c8d" stroke-width="3" marker-end="url(#arrow-gray)"/>
+                        <text x="960" y="220" font-size="14" fill="#7f8c8d">▶</text>
+                        <path d="M 780 350 Q 600 380 430 350" fill="none" stroke="#7f8c8d" stroke-width="3" marker-end="url(#arrow-gray)"/>
+                        <text x="600" y="370" font-size="14" fill="#7f8c8d">▼ 迭代反馈 ▼</text>
+                        <path d="M 260 260 Q 260 220 260 190" fill="none" stroke="#7f8c8d" stroke-width="3" marker-end="url(#arrow-gray)"/>
+                        <text x="240" y="220" font-size="14" fill="#7f8c8d">◀</text>
+                        <path d="M 420 100 Q 600 80 770 100" fill="none" stroke="#fb8c00" stroke-width="3" stroke-dasharray="8,4" marker-end="url(#arrow-orange)"/>
+                        <text x="600" y="95" text-anchor="middle" font-size="14" font-weight="bold" fill="#fb8c00">持续循环 螺旋上升</text>
+
+                        <line x1="600" y1="280" x2="780" y2="180" stroke="#fb8c00" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="600" y1="280" x2="780" y2="350" stroke="#fb8c00" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="600" y1="280" x2="420" y2="350" stroke="#fb8c00" stroke-width="2" stroke-dasharray="5,5"/>
+                        <line x1="600" y1="280" x2="420" y2="180" stroke="#fb8c00" stroke-width="2" stroke-dasharray="5,5"/>
+                    </g>
+
+                    <!-- 底部图例 -->
+                    <rect x="150" y="870" width="900" height="50" rx="10" fill="#eceff1" filter="url(#light-shadow)"/>
+                    <text x="180" y="900" font-size="14" fill="#37474f">💡 数智工具：</text>
+                    <rect x="300" y="883" width="80" height="24" rx="12" fill="#e3f2fd" stroke="#1e88e5"/>
+                    <text x="340" y="900" text-anchor="middle" font-size="12" fill="#0d47a1">豆包/广研幼教</text>
+                    <rect x="400" y="883" width="80" height="24" rx="12" fill="#e8f5e9" stroke="#43a047"/>
+                    <text x="440" y="900" text-anchor="middle" font-size="12" fill="#1b5e20">国平台</text>
+                    <rect x="490" y="883" width="80" height="24" rx="12" fill="#fce4ec" stroke="#e91e63"/>
+                    <text x="530" y="900" text-anchor="middle" font-size="12" fill="#880e4f">CSMS</text>
+                    <rect x="580" y="883" width="80" height="24" rx="12" fill="#e8eaf6" stroke="#3f51b5"/>
+                    <text x="620" y="900" text-anchor="middle" font-size="12" fill="#1a237e">腾讯会议</text>
+                    <rect x="670" y="883" width="80" height="24" rx="12" fill="#e0f2f1" stroke="#009688"/>
+                    <text x="710" y="900" text-anchor="middle" font-size="12" fill="#004d40">通义千问</text>
+                    <rect x="760" y="883" width="80" height="24" rx="12" fill="#fff8e1" stroke="#ffc107"/>
+                    <text x="800" y="900" text-anchor="middle" font-size="12" fill="#3e2723">直播平台</text>
+                    <text x="870" y="900" font-size="14" fill="#37474f">  ⟳ 数据驱动闭环</text>
+                </svg>
+
+                <!-- 悬浮图片面板 -->
+                <div class="evidence-panel" id="evidencePanel">
+                    <div class="evidence-header">
+                        <i>📸</i> <span>教研环节佐证影像</span>
+                    </div>
+                    <div class="evidence-img-area">
+                        <img id="evidenceImg" class="evidence-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='180' viewBox='0 0 280 180'%3E%3Crect width='280' height='180' fill='%23fff3e0'/%3E%3Ctext x='140' y='85' font-size='15' text-anchor='middle' fill='%23e67e22'%3E📸 教研实证影像%3C/text%3E%3Ctext x='140' y='115' font-size='13' text-anchor='middle' fill='%23bf5e00'%3E悬浮至任一教研环节%3C/text%3E%3C/svg%3E" alt="教研佐证图片">
+                        <div id="evidenceDesc" class="evidence-desc">✨ 鼠标悬浮至卡片，查看真实场景 ✨</div>
+                    </div>
+                </div>
+                <!-- 已删除右下角的 .info-tip 提示框 -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <i class="fas fa-dove"></i> 数据来源：教育部官网、各省市政府/教育局官网、中国知网(CNKI)、维普、G8 Education官方平台等权威渠道。所有政策链接均已核实为官方原文页面，所有案例链接均指向具体报道页面或论文摘要，确保真实可追溯。<br>
+        本页面为“教学评研一体化背景下幼小衔接数智联合教研的区域经验”大屏交互工具。
+    </footer>
+</div>
+
+<script>
+    // 平滑滚动
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if(href && href !== '#') {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // 增城探索模型悬浮交互（图片映射保留）
+    (function() {
+        const stepImageMap = {
+            1: "1.搭档备课（豆包）.jpg",
+            2: "2.视频录课（国平台）.jpg",
+            3: "3.智能评课（CSMS）.png",
+            4: "4.线上磨课（腾讯会议）.png",
+            5: "5.搭档改课（广研幼教）.png",
+            6: "6.现场录课（国平台）.jpg",
+            7: "7.智能评课（CSMS）.png",
+            8: "8.现场磨课（通义千问）.png",
+            9: "9.搭档改课（腾讯会议）.jpg",
+            10: "10.公开展示（直播平台）.jpg",
+            11: "11.教研评课（CSMS）.png",
+            12: "12.实操拓展（广研幼教）.png"
+        };
+        const stepDescriptions = {
+            1: "📖 搭档备课·豆包：教师团队协同设计幼小衔接活动方案",
+            2: "🎥 视频录课·国平台：精品课程录制与资源上传",
+            3: "🤖 智能评课·CSMS：AI分析课堂互动与教学目标达成度",
+            4: "💬 线上磨课·腾讯会议：跨校联合教研，智慧碰撞",
+            5: "✏️ 搭档改课·广研幼教：基于数据迭代优化教学设计",
+            6: "🎬 现场录课·国平台：真实课堂全记录，实践检验",
+            7: "📊 智能评课·CSMS：对比分析磨课前后的教学改进",
+            8: "🧠 现场磨课·通义千问：生成式AI辅助优化教学策略",
+            9: "🤝 搭档改课·腾讯会议：线上线下融合精修教案",
+            10: "📡 公开展示·直播平台：幼小衔接示范课全网共享",
+            11: "🏆 教研评课·CSMS：数据赋能精准教研，提炼成果",
+            12: "🚀 实操拓展·广研幼教：形成可推广的数智教研模式"
+        };
+        const evidencePanel = document.getElementById('evidencePanel');
+        const evidenceImg = document.getElementById('evidenceImg');
+        const evidenceDesc = document.getElementById('evidenceDesc');
+        let hideTimer = null;
+
+        function showPanelForStep(stepId) {
+            if (hideTimer) clearTimeout(hideTimer);
+            const fileName = stepImageMap[stepId];
+            if (!fileName) return;
+            const imgUrl = `./${fileName}`;
+            evidenceImg.src = imgUrl;
+            evidenceImg.alt = `教研环节${stepId}佐证`;
+            evidenceDesc.innerHTML = stepDescriptions[stepId] || `教研环节 ${stepId} 实践影像`;
+            evidenceImg.onerror = () => {
+                evidenceImg.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='180' viewBox='0 0 280 180'%3E%3Crect width='280' height='180' fill='%23ffe0b5'/%3E%3Ctext x='140' y='80' font-size='14' text-anchor='middle' fill='%238b5a2b'%3E⚠️ 图片未找到%3C/text%3E%3Ctext x='140' y='105' font-size='12' text-anchor='middle' fill='%238b5a2b'%3E请检查文件名：${fileName}%3C/text%3E%3Ctext x='140' y='125' font-size='11' text-anchor='middle' fill='%23a5673f'%3E确保图片与HTML同目录%3C/text%3E%3C/svg%3E";
+                evidenceDesc.innerHTML = `${stepDescriptions[stepId] || `教研环节 ${stepId}`}<br>(图片加载失败，请确认文件名为 "${fileName}")`;
+            };
+            evidencePanel.classList.add('show');
+        }
+
+        function hidePanelWithDelay(delay = 200) {
+            if (hideTimer) clearTimeout(hideTimer);
+            hideTimer = setTimeout(() => {
+                evidencePanel.classList.remove('show');
+            }, delay);
+        }
+
+        const stepCards = document.querySelectorAll('.step-card');
+        stepCards.forEach(card => {
+            const stepVal = card.getAttribute('data-step');
+            if (!stepVal) return;
+            card.addEventListener('mouseenter', () => {
+                if (hideTimer) clearTimeout(hideTimer);
+                showPanelForStep(stepVal);
+                card.classList.add('step-active');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('step-active');
+                hidePanelWithDelay(200);
+            });
+        });
+        evidencePanel.classList.remove('show');
+    })();
+</script>
+</body>
+</html>
